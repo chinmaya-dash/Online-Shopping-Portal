@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Include the menu -->
+    	<div th:insert="~{admin-menu.html :: admin-menu}"></div>
+
+        <!-- Content area -->
+        <div class="container content">
+            <div class="row">
+                <div class="col-md-6">
+                    <h2>Customer Details</h2>
+                    <form  th:action="@{/admin/customer-update/{id}(id=${customer.id})}"  method="post" th:object="${customer}">
+						<div class="form-group">
+							Fisrst Name : <input type="text" th:field="*{firstName}" class="form-control" />
+						</div>
+						<div class="form-group">
+							Last Name : <input type="text" th:field="*{lastName}" class="form-control"  />
+						</div>
+						<div class="form-group">
+							Email : <input type="text"th:field="*{email}" class="form-control" />
+						</div>
+						<div class="form-group">
+							Phone Number : <input type="text" th:field="*{mobileNo}" class="form-control" />
+						</div>
+						
+						<input type="submit" value="Update Customer" class="btn btn-primary"/>
+					</form>
+					<br/>
+					<span th:text="${message}"></span>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer bg-dark text-light text-center py-3">
+            <div class="container">
+                <span>&copy; All Right Reserved By..</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JavaScript (optional) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

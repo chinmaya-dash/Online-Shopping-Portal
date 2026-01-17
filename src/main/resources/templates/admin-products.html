@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Product Page</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Include the menu -->
+    	<div th:insert="~{admin-menu.html :: admin-menu}"></div>
+
+        <!-- Content area -->
+        <div class="container content">
+            <div class="row">
+                <div class="col-md-12">
+                    <h2>Product List</h2>
+				    <a class="btn btn-primary mb-3" href="/products/create">Add New Product</a>
+				    <table class="table table-bordered">
+				        <thead>
+				        <tr>
+							<th>Image</th>
+				            <th>Type</th>
+				            <th>Name</th>
+				            <th>Description</th>
+				            <th>Price</th>
+				            <th>Quantity</th>
+				            <th>Actions</th>
+				        </tr>
+				        </thead>
+				        <tbody>
+				        <tr th:each="product : ${products}">
+							<td>
+				                <img th:src="@{|/uploads/${product.productImage}|}" alt="Product Image" width="50">
+				            </td>
+				            <td th:text="${product.productType}">Type</td>
+				            <td th:text="${product.productName}">Name</td>
+				            <td th:text="${product.productDescription}">Description</td>
+				            <td th:text="${product.productPrice}">Price</td>
+				            <td th:text="${product.productQuantity}">Quantity</td>
+				            <td>
+				                <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-warning">Edit</a>
+				                <a th:href="@{/products/delete/{id}(id=${product.id})}" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</a>
+				            </td>
+				        </tr>
+				        </tbody>
+				    </table>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer bg-dark text-light text-center py-3">
+            <div class="container">
+                <span>&copy; All Right Reserved By..</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JavaScript (optional) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

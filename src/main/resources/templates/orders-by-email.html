@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Customer Home</title>
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+	<!-- Custom CSS -->
+	<style>
+		html,
+		body {
+			height: 100%;
+			margin: 0;
+			padding: 0;
+		}
+
+		.wrapper {
+			display: flex;
+			flex-direction: column;
+			min-height: 100vh;
+		}
+
+		.content {
+			flex: 1;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="wrapper">
+		<!-- Include the menu -->
+		<div th:insert="~{menu-customer.html :: customer-menu}"></div>
+
+		<!-- Content area -->
+		<div class="container content">
+			<div class="row">
+				<div class="col-md-12">
+					 <h4>Show Orders Details</h4>
+				        <form id="email-form">
+				            <div class="form-group">
+				               <input type="hidden" th:value="${username}" class="form-control" id="email" required>
+				            </div>
+				            
+				        </form>
+				      <div id="orders-container"></div>
+				</div>
+			</div>
+			 
+		</div>
+
+		<!-- Footer -->
+		<footer class="footer bg-dark text-light text-center py-3">
+			<div class="container">
+				<span>&copy; All Right Reserved By..</span>
+			</div>
+		</footer>
+	</div>
+	
+	<script>
+       
+            const email = document.getElementById("email").value;
+            fetch(`/orders/email?email=${encodeURIComponent(email)}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error("No orders found for this email.");
+                    }
+                    return response.json();
+                })
+                .then(orders => {
+                    const ordersContainer = document.getElementById("orders-container");
+                    ordersContainer.innerHTML = orders.map(order => `
+                        <div class="order">
+                            <h5>Order ID: ${order.id}</h5>
+                            <h5>Items:</h5>
+                            <table class="table">
+								<tr>
+									<td>Product Name</td>
+                                    <td> Quantity:</td>
+                                    <td> Price</td>
+								</tr>
+                                ${order.items.map(item => `
+                                    <tr>
+                                       <td>  ${item.productName} </td>
+                                       <td>  ${item.quantity} </td>
+                                       <td>  ${item.price}</td>
+                                    </tr>
+                                `).join('')}
+                                <tr>
+									<td></td>
+                                    <td> <strong>Total Amount:</strong></td>
+                                    <td>  ${order.totalAmount}</td>
+								</tr>
+                            </table>
+                        </div>
+                        <hr>
+                    `).join('');
+                })
+                .catch(error => {
+                    console.error('Error fetching orders:', error);
+                    const ordersContainer = document.getElementById("orders-container");
+                    ordersContainer.innerHTML = `<p class="text-danger">Error fetching orders. Please try again later.</p>`;
+                });
+        
+    </script>
+    
+	<!-- Bootstrap JavaScript (optional) -->
+	<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>

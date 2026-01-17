@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+	<head th:replace="~{header.html :: header}">
+	</head>
+	<body>
+    <div class="wrapper">
+        <!-- Include the menu -->
+    	<div th:insert="~{menu.html :: menu}"></div>
+
+       
+        <!-- Content area -->
+        <div class="container content">
+			<h4 style="padding-top: 30px;">Choose Product Category</h4>
+            <div class="row" style="padding-top: 30px;">
+				  <div class="col-md-4"  th:each="category : ${categories}">
+					<a th:href="@{/products/display-details/{name}(name=${category.name})}">
+					    <div class="card">
+						  <div class="card-header">
+						     <h5 class="card-title" th:text="${category.name}"></h5>
+						  </div>
+						  <div class="card-body text-center">
+						   <img th:src="@{|/uploads/category/${category.categoryImage}|}" alt="Category Image" height="100">
+						  	 <p class="card-text" th:text="${category.description}"></p>
+						  </div>
+						</div>
+					</a>
+                </div>
+            </div>
+        </div>
+
+      
+        <!-- Footer -->
+		<div th:insert="~{footer.html :: footer}"></div>
+		<!-- Footer -->
+
+    </div>
+
+    <!-- Bootstrap JavaScript (optional) -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

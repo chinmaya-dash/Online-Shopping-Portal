@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Custom CSS -->
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .content {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Include the menu -->
+    	<div th:insert="~{menu.html :: menu}"></div>
+
+        <!-- Content area -->
+        <div class="container content">
+            <div class="row">
+                <div class="col-md-12">
+                    <h4 style="padding-top: 30px;">Category: <span th:text="${categoryName}"></span></h4>
+				    <table class="table table-bordered">
+				        <tbody>
+				        <tr th:each="product : ${products}">
+							<td style="width: 200px;">
+				                <img th:src="@{|/uploads/${product.productImage}|}" alt="Product Image" width="200">
+				            </td>
+				            <td>
+								<strong>Label:</strong>
+								<p th:text="${product.productName}">Name</p>
+								<strong>Description:</strong>
+				            	<p th:text="${product.productDescription}">Description</p>
+				            	<strong>Price:</strong>
+					            <p th:text="${product.productPrice}">Price</p>
+					             <div th:if="${product.productQuantity > 0}">
+                                    <strong>Quantity:</strong>
+                                    <select name="quantity" class="form-control quantity-select" style="width: 100px;">
+                                        <option th:each="i : ${#numbers.sequence(1, product.productQuantity)}" th:value="${i}" th:text="${i}"></option>
+                                    </select>
+                                    <br/>
+                                    <button class="btn btn-warning add-to-cart"
+                                            th:data-id="${product.id}"
+                                            th:data-name="${product.productName}"
+                                            th:data-price="${product.productPrice}"
+                                            th:data-image="${product.productImage}"
+                                            th:data-quantity="1">
+                                        Add to Cart
+                                    </button>
+                                </div>
+
+                                <div th:if="${product.productQuantity == 0}">
+                                    <p class="text-danger">Product not available</p>
+                                </div>
+                                
+				           </td>
+				            
+				        </tr>
+				        </tbody>
+				    </table>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer bg-dark text-light text-center py-3">
+            <div class="container">
+                <span>&copy; All Right Reserved By..</span>
+            </div>
+        </footer>
+    </div>
+	<script>
+		// Function to add product to cart
+		function addToCart(product) {
+		    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+		    const existingProduct = cart.find(item => item.id === product.id);
+		    
+		    if (existingProduct) {
+		        existingProduct.quantity = product.quantity;
+		    } else {
+		        cart.push(product);
+		    }
+		    
+		    localStorage.setItem('cart', JSON.stringify(cart));
+		     updateCartCount();
+		    alert('Product added to cart!');
+		}
+		function updateCartCount() {
+	        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+	        const cartCount = cart.reduce((count, product) => count + product.quantity, 0);
+	        document.getElementById('cart-count').textContent = cartCount;
+	    }
+	    
+		// Event listener for Add to Cart buttons
+		document.addEventListener('DOMContentLoaded', () => {
+			updateCartCount();
+			
+		    const buttons = document.querySelectorAll('.add-to-cart');
+		    
+		    buttons.forEach(button => {
+		        button.addEventListener('click', () => {
+		            const product = {
+		                id: button.getAttribute('data-id'),
+		                name: button.getAttribute('data-name'),
+		                price: button.getAttribute('data-price'),
+		                image: button.getAttribute('data-image'),
+		                quantity: parseInt(button.parentNode.querySelector('select[name="quantity"]').value)
+		            };
+		            
+		            addToCart(product);
+		        });
+		    });
+		});
+		</script>
+		
+	<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+</body>
+</html>
